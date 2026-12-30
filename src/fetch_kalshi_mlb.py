@@ -162,6 +162,10 @@ def main():
     for m in ms:
         by_ev[m.get("event_ticker")].append(m)
     print(f"{len(ms)} markets across {len(by_ev)} games")
+    out = ROOT / "data" / "raw" / "kalshi_mlb_closes.parquet"
+    if not ms and out.exists():
+        print("0 settled KXMLBGAME markets returned (off-season or retention window); keeping existing parquet.")
+        return
 
     rows, done, unmapped = [], 0, {}
     session = requests.Session()
